@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maple Morning | Breakfast Made Simple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#2f4f3e">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">Maple Morning</p>
+            <h1>Breakfast without overthinking.</h1>
+            <p class="subtitle">Pick what is already in your kitchen and cook the best option in minutes.</p>
+            <p class="credit">From Moise T. Sahouo</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="next-step" class="next-step" aria-live="polite"></section>
+
+        <section class="panel hub">
+            <h2>Your Breakfast Hub</h2>
+            <div class="hub-grid">
+                <article>
+                    <h3>Usual Pick</h3>
+                    <p id="usual-pick" class="small-text"></p>
+                </article>
+                <article>
+                    <h3>Favorites</h3>
+                    <ul id="favorites-list" class="compact-list"></ul>
+                </article>
+                <article>
+                    <h3>Recent History</h3>
+                    <ul id="history-list" class="compact-list"></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel how-to">
+            <h2>How to Use the Menu</h2>
+            <ol>
+                <li>Use the search bar to quickly find ingredients and spices you already have.</li>
+                <li>Open any recipe card to view full ingredients and step-by-step instructions.</li>
+                <li>Use "Favorite" and "Cooked it" to build your personal breakfast routine.</li>
+            </ol>
+        </section>
+
+        <section class="panel pantry">
+            <div class="panel-head">
+                <h2>1. Select what you have</h2>
+                <button class="ghost-btn" onclick="clearPantry()">Clear all</button>
+            </div>
+            <label for="ingredient-search" class="small-text">Search menu ingredients and spices</label>
+            <input
+                id="ingredient-search"
+                class="search-input"
+                type="search"
+                placeholder="Search ingredients or spices (e.g., eggs, paprika)..."
+                autocomplete="off"
+            >
+            <p id="chip-meta" class="small-text chip-meta"></p>
+            <div id="ingredient-chips" class="chip-container"></div>
+        </section>
+
+        <section class="results">
+            <section id="ready-section" class="panel">
+                <h2>2. Cook now</h2>
+                <p class="section-note">Complete recipes using your current pantry.</p>
+                <div id="ready-list" class="recipe-grid"></div>
+            </section>
+
+            <section id="almost-section" class="panel">
+                <h2>3. One quick shop stop</h2>
+                <p class="section-note">Recipes that need just 1-2 extra ingredients.</p>
+                <div id="almost-list" class="recipe-grid"></div>
+            </section>
+        </section>
+
+        <section class="panel guides">
+            <h2>Extra Guides</h2>
+            <details class="guide-dropdown" open>
+                <summary>Coffee Selection and How to Make</summary>
+                <label for="coffee-select" class="small-text">Choose a coffee</label>
+                <select id="coffee-select" class="guide-select"></select>
+                <div id="coffee-guide" class="guide-card"></div>
+            </details>
+
+            <details class="guide-dropdown">
+                <summary>Smoothie Selection and How to Make</summary>
+                <label for="smoothie-select" class="small-text">Choose a smoothie</label>
+                <select id="smoothie-select" class="guide-select"></select>
+                <div id="smoothie-guide" class="guide-card"></div>
+            </details>
+
+            <details class="guide-dropdown">
+                <summary>Bakery Selection and How to Make</summary>
+                <label for="bakery-select" class="small-text">Choose a bakery item</label>
+                <select id="bakery-select" class="guide-select"></select>
+                <div id="bakery-guide" class="guide-card"></div>
+            </details>
+        </section>
+    </main>
+
+    <div id="recipe-modal" class="modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-label="Recipe details">
+            <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Designed for fast, stress-free mornings.</p>
+        <p>From Moise T. Sahouo</p>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker Registered!', reg))
+                    .catch(err => console.error('Service Worker Registration Failed', err));
+            });
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>
